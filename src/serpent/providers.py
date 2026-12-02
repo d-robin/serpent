@@ -53,6 +53,11 @@ PRESETS: dict[str, dict] = {
         "auth_style": "header",
         "auth_header_name": "X-Subscription-Token",
     },
+    "brightdata": {
+        "name": "Bright Data SERP",
+        "base_url": "https://api.brightdata.com",
+        "auth_style": "bearer",
+    },
 }
 
 

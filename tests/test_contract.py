@@ -78,3 +78,18 @@ def test_empty_router_says_so(make_client):
 def test_llms_txt_points_at_the_contract(make_client):
     txt = _client(make_client).get("/llms.txt")
     assert txt.status_code == 200 and "/v1/contract" in txt.text
+
+
+def test_brightdata_preset_and_contract():
+    from serpent import contract, providers
+
+    preset = providers.PRESETS["brightdata"]
+    assert preset["auth_style"] == "bearer"
+    fields = dict(id=1, slug="bd", name="BD", preset="brightdata", base_url=preset["base_url"],
+                  auth_style="bearer", auth_header_name="X-API-KEY", auth_param_name="api_key",
+                  enabled=True)
+    ops = contract.operations_for(providers.Provider(**fields))
+    assert [o["method"] for o in ops] == ["POST", "POST"]
+    assert all(o["path"] == "request" for o in ops)
+    # A hand-entered base URL gets the same examples as the preset.
+    assert contract.operations_for(providers.Provider(**{**fields, "preset": None}))

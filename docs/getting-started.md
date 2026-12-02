@@ -22,7 +22,7 @@ README](../README.md#install-options) and [Deploying](deploying.md).
 ## 2. Add a provider
 
 In Snake Charmer open **Providers → Add provider** and pick a preset (SerpApi, Serper,
-ScrapingDog, VALUE SERP, Brave) or enter any base URL and how it expects its key. The first
+ScrapingDog, VALUE SERP, Brave, Bright Data) or enter any base URL and how it expects its key. The first
 provider you add becomes the default route.
 
 Terminal equivalent:

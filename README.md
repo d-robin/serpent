@@ -11,7 +11,7 @@
 # SerpEnt
 
 **One key in front, many SERP accounts behind.** Serpent is a small, quota-aware
-gateway for search-results APIs (Serper, SerpApi, ScrapingDog, VALUE SERP, Brave,
+gateway for search-results APIs (Serper, SerpApi, ScrapingDog, VALUE SERP, Brave, Bright Data,
 or any HTTP API with a key). Your apps hold a single Serpent key; Serpent picks an
 account, injects that account's key, retries elsewhere on failure and keeps a
 durable ledger of every credit spent.
@@ -52,7 +52,7 @@ Serpent, and **opens Snake Charmer
 (the web UI) in your browser, already signed in**. Then, in the UI:
 
 1. **Providers**: no provider is built in. Pick yours from a preset (Serper, SerpApi,
-   ScrapingDog, VALUE SERP, Brave) or enter its URL.
+   ScrapingDog, VALUE SERP, Brave, Bright Data) or enter its URL.
 2. **Accounts**: paste your provider API key(s).
 3. **Search**: type a query in the Search tab and watch the quota drop.
 4. **Use it**: point your app at `http://127.0.0.1:8971/v1/search` with your *client*

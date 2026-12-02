@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- **Bright Data SERP** preset (bearer key, `https://api.brightdata.com`) with its request shape
+  in `/v1/contract` and the Integrate page. No allowance lookup for it yet.
+
 ## [1.0.0] - 2026-11-18
 
 ### Fixed

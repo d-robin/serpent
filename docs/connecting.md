@@ -194,3 +194,19 @@ curl -s -H "X-Router-Key: $SERPENT_KEY" $SERPENT_URL/v1/quota  # totals and rese
 ```
 
 If something fails, see [Troubleshooting](troubleshooting.md).
+
+## Bright Data SERP
+
+Add it from the `brightdata` preset (suggested slug `brightdata`). Calls are a `POST` with a
+JSON body that names your zone and the search page to fetch:
+
+```bash
+curl -X POST "$SERPENT_URL/p/brightdata/request" \
+  -H "X-Router-Key: $SERPENT_KEY" -H "Content-Type: application/json" \
+  -d '{"zone": "YOUR_ZONE", "url": "https://www.google.com/search?q=pizza", "format": "raw"}'
+```
+
+- Serpent adds the key but never edits the body. If you pool several accounts, give each
+  account's SERP zone the same name.
+- Serpent counts calls itself; it cannot read the balance left at Bright Data, so set each
+  account's limit to what your plan allows.

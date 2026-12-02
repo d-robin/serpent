@@ -99,13 +99,39 @@ def _brave_ops() -> list[dict]:
     )]
 
 
-OPERATIONS = {"serpapi": _serpapi_ops, "serper": _serper_ops, "brave": _brave_ops}
+def _brightdata_ops() -> list[dict]:
+    def post(id_, title, url, results, fields, notes):
+        return _op(
+            id_, title, "POST", "request",
+            [{"name": "zone", "required": True, "about": "your SERP API zone name (JSON body)"},
+             {"name": "url", "required": True, "about": "the full search page URL, query included"},
+             {"name": "format", "value": "raw", "about": "return the response from the target site"}],
+            f'POST request  {{"zone": "<your zone>", "url": "{url}", "format": "raw"}}',
+            results, fields, notes=notes,
+        )
+
+    zone = ("The router adds the key but does not change the body, so every pooled account "
+            "needs a SERP zone with this same name.")
+    return [
+        post("google", "Google web search (page HTML)", "https://www.google.com/search?q=<your+search>",
+             "the response body", ["HTML of the results page"], zone),
+        post("google_json", "Google web search (parsed JSON)",
+             "https://www.google.com/search?q=<your+search>&brd_json=1", "organic",
+             ["title", "link", "description"],
+             "`brd_json=1` in the search URL asks Bright Data to parse the page. " + zone),
+    ]
+
+
+OPERATIONS = {"serpapi": _serpapi_ops, "serper": _serper_ops, "brave": _brave_ops,
+              "brightdata": _brightdata_ops}
 
 
 def operations_for(provider: Provider) -> list[dict]:
     maker = OPERATIONS.get(provider.preset or "")
     if maker is None and "serpapi.com" in provider.base_url:
         maker = OPERATIONS["serpapi"]
+    if maker is None and "api.brightdata.com" in provider.base_url:
+        maker = OPERATIONS["brightdata"]
     return maker() if maker else []
 
 

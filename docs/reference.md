@@ -20,7 +20,7 @@ Responses carry `X-Router-Provider` (which provider answered) next to
 or `PUT /admin/default-route`.
 
 Built-in presets (`GET /admin/presets`, `serpent providers presets`): Serper,
-SerpApi, ScrapingDog, VALUE SERP, Brave Search. Presets are starting points; check
+SerpApi, ScrapingDog, VALUE SERP, Brave Search, Bright Data SERP. Presets are starting points; check
 the provider's current docs.
 
 ## How it works
@@ -136,6 +136,7 @@ Presets fill in the address and how the key is attached:
 | ScrapingDog | `https://api.scrapingdog.com` | query parameter `api_key` |
 | VALUE SERP | `https://api.valueserp.com` | query parameter `api_key` |
 | Brave Search | `https://api.search.brave.com/res/v1` | header `X-Subscription-Token` |
+| Bright Data SERP | `https://api.brightdata.com` | bearer token |
 | Anything else | your URL | header, query parameter or bearer token |
 
 For client examples in several languages, see [Connect apps and agents](connecting.md).
